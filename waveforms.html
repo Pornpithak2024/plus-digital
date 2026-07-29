@@ -1,0 +1,552 @@
+นี่คือโครงสร้างและซอร์สโค้ดสำหรับสร้าง **เว็บไซต์การเรียนรู้เรื่อง "รูปคลื่นพื้นฐานทางไฟฟ้า" (Basic Electrical Waveforms)**
+
+เว็บนี้ถูกออกแบบมาให้เป็น **Single Page Application (SPA)** โดยใช้ **HTML, CSS (Tailwind CSS สำหรับความสวยงามและรองรับมือถือ), และ JavaScript** มีทั้งเนื้อหา ระบบจำลองเว็บแอปพลิเคชัน (Interactive Simulator) ที่ผู้เรียนสามารถปรับค่าได้จริง, สรุปเนื้อหา, และแบบทดสอบพร้อมเฉลยในตัว คุณสามารถนำโค้ดนี้ไปเซฟเป็นไฟล์ `.html` แล้วเปิดใช้งานบนเบราว์เซอร์ได้ทันทีครับ
+
+* * *
+
+### วิธีใช้งานโค้ด:
+
+1.  คัดลอกโค้ดด้านล่างทั้งหมด
+2.  นำไปวางในโปรแกรม Text Editor (เช่น Notepad, VS Code)
+3.  บันทึกไฟล์เป็นชื่อ `waveforms.html`
+4.  ดับเบิ้ลคลิกเปิดไฟล์นั้นด้วย Web Browser (Chrome, Edge, Safari)
+
+* * *
+
+    <!DOCTYPE html>
+    <html lang="th">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>แหล่งเรียนรู้: รูปคลื่นพื้นฐานทางไฟฟ้า</title>
+        <!-- Tailwind CSS via CDN -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <!-- FontAwesome for Icons -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <!-- Chart.js for Simulator -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+            body {
+                font-family: 'Sarabun', sans-serif;
+            }
+        </style>
+    </head>
+    <body class="bg-slate-50 text-slate-800">
+    
+        <!-- Header Navigation -->
+        <header class="sticky top-0 z-50 bg-blue-600 text-white shadow-md">
+            <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                    <i class="fa-solid fa-wave-square text-3xl text-yellow-300"></i>
+                    <span class="text-xl font-bold tracking-wider">ระบบเรียนรู้รูปคลื่นไฟฟ้า</span>
+                </div>
+                <nav class="flex space-x-1 md:space-x-4">
+                    <a href="#content" class="px-3 py-2 rounded-md hover:bg-blue-700 transition"><i class="fa-solid fa-book mr-1"></i> เนื้อหา</a>
+                    <a href="#simulator" class="px-3 py-2 rounded-md hover:bg-blue-700 transition"><i class="fa-solid fa-sliders mr-1"></i> เครื่องมือจำลอง</a>
+                    <a href="#summary" class="px-3 py-2 rounded-md hover:bg-blue-700 transition"><i class="fa-solid fa-list-check mr-1"></i> สรุป</a>
+                    <a href="#quiz" class="px-3 py-2 rounded-md hover:bg-blue-700 transition"><i class="fa-solid fa-pen-to-square mr-1"></i> แบบฝึกหัด</a>
+                </nav>
+            </div>
+        </header>
+    
+        <!-- Hero Banner -->
+        <section class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white py-16 px-4 text-center">
+            <div class="max-w-3xl mx-auto">
+                <h1 class="text-3xl md:text-5xl font-extrabold mb-4">เรียนรู้ "รูปคลื่นพื้นฐานทางไฟฟ้า"</h1>
+                <p class="text-lg md:text-xl text-blue-100 mb-6">เข้าใจพฤติกรรม สัญญาณไซน์, สัญญาณสี่เหลี่ยม และสัญญาณฟันเลื่อย ผ่านระบบจำลองที่มีปฏิสัมพันธ์ได้จริง</p>
+                <a href="#simulator" class="bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold px-6 py-3 rounded-full shadow-lg transition transform hover:scale-105 inline-block">ลองเล่นเครื่องมือจำลอง <i class="fa-solid fa-play ml-1"></i></a>
+            </div>
+        </section>
+    
+        <!-- Main Content Section -->
+        <main class="container mx-auto px-4 py-12 max-w-6xl">
+    
+            <!-- SECTION 1: CONTENT -->
+            <section id="content" class="mb-16 scroll-mt-20">
+                <h2 class="text-3xl font-bold border-b-4 border-blue-600 pb-2 mb-8 flex items-center">
+                    <i class="fa-solid fa-book-open text-blue-600 mr-3"></i> 1. เนื้อหาบทเรียน
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Sine Wave Card -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-slate-100 hover:shadow-xl transition duration-300">
+                        <div class="p-6">
+                            <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full uppercase">ประเภทที่ 1</span>
+                            <h3 class="text-xl font-bold mt-2 text-slate-900">รูปคลื่นไซน์ (Sine Wave / Sinusoidal)</h3>
+                            <p class="mt-4 text-slate-600 leading-relaxed text-sm">
+                                เป็นรูปคลื่นไฟฟ้ากระแสสลับ (AC) ที่มีความสำคัญและเกิดขึ้นบ่อยที่สุดในธรรมชาติและระบบส่งจ่ายกำลังไฟฟ้าทั่วไป เกิดจากเครื่องกำเนิดไฟฟ้าหมุนรอบตัวเองเป็นวงกลม 360 องศา
+                            </p>
+                            <div class="mt-4 bg-slate-50 p-3 rounded-lg">
+                                <span class="text-xs font-semibold text-slate-500 block">คุณสมบัติเด่น:</span>
+                                <ul class="list-disc list-inside text-sm text-slate-600 mt-1">
+                                    <li>เรียบเนียนที่สุด ไม่มีมุมหักเห</li>
+                                    <li>สมการทางคณิตศาสตร์: v(t) = Vm sin(ωt)</li>
+                                    <li>ใช้ในปลั๊กไฟบ้านทั่วไป (220V 50Hz)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+    
+                    <!-- Square Wave Card -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-slate-100 hover:shadow-xl transition duration-300">
+                        <div class="p-6">
+                            <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded-full uppercase">ประเภทที่ 2</span>
+                            <h3 class="text-xl font-bold mt-2 text-slate-900 font-sans">รูปคลื่นสี่เหลี่ยม (Square Wave)</h3>
+                            <p class="mt-4 text-slate-600 leading-relaxed text-sm">
+                                เป็นรูปคลื่นที่มีสถานะ ลอจิก "สูง" (High/ON) และ "ต่ำ" (Low/OFF) สลับกันอย่างรวดเร็วเกือบจะเป็นศูนย์วินาที นิยมใช้ในการส่งสัญญาณดิจิทัล และคอมพิวเตอร์
+                            </p>
+                            <div class="mt-4 bg-slate-50 p-3 rounded-lg">
+                                <span class="text-xs font-semibold text-slate-500 block">คุณสมบัติเด่น:</span>
+                                <ul class="list-disc list-inside text-sm text-slate-600 mt-1">
+                                    <li>มีค่าขอบขาขึ้น (Rising Edge) ชันมาก</li>
+                                    <li>มีค่า Duty Cycle (สัดส่วนเวลา ON ต่อเวลาทั้งหมด)</li>
+                                    <li>ใช้เป็นสัญญาณนาฬิกา (Clock Axis) ในวงจรหลัก</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+    
+                    <!-- Triangle/Sawtooth Wave Card -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-slate-100 hover:shadow-xl transition duration-300">
+                        <div class="p-6">
+                            <span class="bg-purple-100 text-purple-800 text-xs font-semibold px-2.5 py-0.5 rounded-full uppercase">ประเภทที่ 3</span>
+                            <h3 class="text-xl font-bold mt-2 text-slate-900">รูปคลื่นฟันเลื่อย (Sawtooth Wave)</h3>
+                            <p class="mt-4 text-slate-600 leading-relaxed text-sm">
+                                เป็นรูปคลื่นที่เพิ่มขึ้นเป็นเส้นตรง (Linear) อย่างช้าๆ แล้วลดลงอย่างรวดเร็วทันทีทันใด หรือสลับกัน คล้ายกับซี่ของใบเลื่อย
+                            </p>
+                            <div class="mt-4 bg-slate-50 p-3 rounded-lg">
+                                <span class="text-xs font-semibold text-slate-500 block">คุณสมบัติเด่น:</span>
+                                <ul class="list-disc list-inside text-sm text-slate-600 mt-1">
+                                    <li>มีความลาดเอียงคงที่เชิงเส้น (Linear Ramp)</li>
+                                    <li>นิยมใช้ในวงจรสร้างภาพแสดงผล (จอโทรทัศน์แบบหลอดภาพ)</li>
+                                    <li>นิยมใช้ในการรวมเสียงของเครื่องสังเคราะห์เสียง สังเคราะห์ดนตรี (Synthesizer)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Wave Property Explanations -->
+                <div class="mt-12 bg-blue-50 rounded-2xl p-6 md:p-8">
+                    <h3 class="text-xl font-bold mb-4 text-slate-900"><i class="fa-solid fa-chart-line mr-2 text-blue-600"></i> คำศัพท์สำคัญที่คุณต้องจำ:</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div>
+                            <strong class="text-blue-700 block text-lg">แอมพลิจูด (Amplitude - A)</strong>
+                            <span class="text-sm text-slate-600">ค่าระดับความสูงที่สุดของรูปคลื่นเมื่อวัดจากจุดอ้างอิงศูนย์ บ่งบอกความสว่าง ความดัง หรือระดับแรงดันสูงสุด (Vp)</span>
+                        </div>
+                        <div>
+                            <strong class="text-blue-700 block text-lg">ความถี่ (Frequency - f)</strong>
+                            <span class="text-sm text-slate-600">จำนวนรอบคลื่นที่เกิดขึ้นในเวลา 1 วินาที มีหน่วยเป็น เฮิรตซ์ (Hz) เช่น แหล่งจ่ายไฟบ้านมีความถี่ 50 Hz คือ หมุนครบ 50 รอบต่อวิ</span>
+                        </div>
+                        <div>
+                            <strong class="text-blue-700 block text-lg">คาบเวลา (Period - T)</strong>
+                            <span class="text-sm text-slate-600">เวลาที่รูปคลื่นชิ้นหนึ่งใช้เพื่อแสดงครบรอบ 1 วงจรสมบูรณ์ โดยสมการความสัมพันธ์คือ f = 1 / T</span>
+                        </div>
+                        <div>
+                            <strong class="text-blue-700 block text-lg">เฟส (Phase - θ)</strong>
+                            <span class="text-sm text-slate-600">มุมหรือตำแหน่งเริ่มต้นและตำแหน่งปัจจุบันของรูปคลื่นเมื่อเทียบกับจุดอ้างอิงของเวลา มีหน่วยวัดเป็น "องศา" หรือ "เรเดียน"</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+    
+            <!-- SECTION 2: SIMULATOR -->
+            <section id="simulator" class="mb-16 scroll-mt-20">
+                <h2 class="text-3xl font-bold border-b-4 border-blue-600 pb-2 mb-8 flex items-center">
+                    <i class="fa-solid fa-gamepad text-blue-600 mr-3"></i> 2. ระบบทดลองจำลองและสร้างค่าจริง (Interactive Simulator)
+                </h2>
+                <div class="bg-white rounded-2xl shadow-lg p-6 border border-slate-100">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Control Unit -->
+                        <div class="space-y-6 bg-slate-50 p-6 rounded-xl">
+                            <p class="font-bold text-slate-800 text-lg border-b pb-2"><i class="fa-solid fa-sliders text-blue-600 mr-2"></i> ปรับแต่งรูปคลื่น</p>
+                            
+                            <!-- Waveform Type Select -->
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">เลือกประเภทคลื่น (Waveform Type)</label>
+                                <select id="simWaveType" class="w-full bg-white border border-slate-300 px-3 py-2 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="sine">รูปคลื่นไซน์ (Sine Wave)</option>
+                                    <option value="square">รูปคลื่นสี่เหลี่ยม (Square Wave)</option>
+                                    <option value="sawtooth">รูปคลื่นฟันเลื่อย (Sawtooth Wave)</option>
+                                </select>
+                            </div>
+    
+                            <!-- Amplitude slider -->
+                            <div>
+                                <div class="flex justify-between items-center text-sm font-semibold mb-1">
+                                    <span>แอมพลิจูด (V):</span>
+                                    <span id="ampVal" class="text-blue-600">5</span>
+                                </div>
+                                <input id="sliderAmp" type="range" min="1" max="10" value="5" step="0.5" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                            </div>
+    
+                            <!-- Frequency slider -->
+                            <div>
+                                <div class="flex justify-between items-center text-sm font-semibold mb-1">
+                                    <span>ความถี่ (Hz):</span>
+                                    <span id="freqVal" class="text-blue-600">2</span>
+                                </div>
+                                <input id="sliderFreq" type="range" min="1" max="10" value="2" step="1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                            </div>
+    
+                            <!-- Phase slider -->
+                            <div>
+                                <div class="flex justify-between items-center text-sm font-semibold mb-1">
+                                    <span>เฟส (องศา):</span>
+                                    <span id="phaseVal" class="text-blue-600">0</span>
+                                </div>
+                                <input id="sliderPhase" type="range" min="0" max="360" value="0" step="15" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                            </div>
+                        </div>
+    
+                        <!-- Screen and Graph -->
+                        <div class="lg:col-span-2 flex flex-col justify-between">
+                            <div class="bg-slate-900 border-4 border-slate-800 rounded-xl p-4 shadow-inner relative flex-grow min-h-[300px]">
+                                <!-- Real-time Plot Canvas -->
+                                <canvas id="oscCanvas"></canvas>
+                            </div>
+                            <div class="mt-4 bg-slate-100 p-4 rounded-xl flex justify-between items-center text-sm">
+                                <div>
+                                    <span class="font-bold text-slate-700">สูตรการคำนวณคาบเวลา:</span> T = 1/f = <span id="infoPeriod" class="text-blue-600 font-bold">0.50</span> วินาที
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+    
+            <!-- SECTION 3: SUMMARY -->
+            <section id="summary" class="mb-16 scroll-mt-20">
+                <h2 class="text-3xl font-bold border-b-4 border-blue-600 pb-2 mb-8 flex items-center">
+                    <i class="fa-solid fa-list-check text-blue-600 mr-3"></i> 3. สรุปเนื้อหาสำคัญ
+                </h2>
+                <div class="bg-amber-50 rounded-2xl p-6 md:p-8 border border-amber-200">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-slate-800 leading-relaxed">
+                        <div>
+                            <h4 class="text-lg font-bold text-amber-900 mb-3"><i class="fa-solid fa-star text-amber-500"></i> สรุปใจความหลัก</h4>
+                            <ul class="space-y-2 list-none">
+                                <li><i class="fa-solid fa-chevron-right text-amber-600 text-xs"></i> คลื่นแต่ละชนิดจะมีลักษณะทางคณิตศาสตร์และจุดมุ่งหมายการใช้งานที่แตกต่างกัน</li>
+                                <li><i class="fa-solid fa-chevron-right text-amber-600 text-xs"></i> <strong>รูปคลื่นไซน์</strong> เป็นพื้นฐานสำคัญ มักเกี่ยวกับแหล่งจ่ายไฟกระแสสลับ (AC-Power Mains)</li>
+                                <li><i class="fa-solid fa-chevron-right text-amber-600 text-xs"></i> <strong>รูปคลื่นสี่เหลี่ยม</strong> เป็นตัวแทนของอุปกรณ์ไอซีและคอมพิวเตอร์ ทำความเข้าใจในระบบดิจิทัล</li>
+                                <li><i class="fa-solid fa-chevron-right text-amber-600 text-xs"></i> <strong>รูปคลื่นฟันเลื่อย</strong> เด่นเรื่องอัตราความสาดเอียงเชิงเส้น นำไปประยุกต์วงจรจับเวลาและสแกนจอ</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-amber-900 mb-3"><i class="fa-solid fa-check text-amber-500"></i> ตารางเปรียบเทียบ</h4>
+                            <div class="overflow-x-auto text-sm">
+                                <table class="w-full text-left bg-white rounded-lg overflow-hidden shadow-sm">
+                                    <thead class="bg-amber-600 text-white">
+                                        <tr>
+                                            <th class="p-2">ชนิดคลื่น</th>
+                                            <th class="p-2">แอปพลิเคชันเด่น</th>
+                                            <th class="p-2">โครงสร้างคลื่น</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                        <tr>
+                                            <td class="p-2 font-bold text-blue-600">ไซน์ (Sine)</td>
+                                            <td class="p-2">ปลั๊กไฟบ้าน, สัญญาณวิทยุ</td>
+                                            <td class="p-2">ราบรื่น ต่อเนื่องสมบูรณ์</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2 font-bold text-green-600">สี่เหลี่ยม (Square)</td>
+                                            <td class="p-2">สัญญาณนาฬิกา, รหัสมอส</td>
+                                            <td class="p-2">มีตัดตัดที่เร็วมาก (On-Off)</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2 font-bold text-purple-600">ฟันเลื่อย (Sawtooth)</td>
+                                            <td class="p-2">หลอดภาพรังสีแคโทด, วงจรขึ้นลง</td>
+                                            <td class="p-2">ลาดเอียงคงที่ แล้ววูบดิ่งกลับ</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+    
+            <!-- SECTION 4: QUIZ -->
+            <section id="quiz" class="mb-16 scroll-mt-20">
+                <h2 class="text-3xl font-bold border-b-4 border-blue-600 pb-2 mb-8 flex items-center">
+                    <i class="fa-solid fa-edit text-blue-600 mr-3"></i> 4. แบบฝึกหัดทบทวน
+                </h2>
+                <div class="bg-white rounded-2xl shadow-md p-6 border border-slate-100 max-w-3xl mx-auto">
+                    <div id="quizContainer">
+                        <!-- Questions will be injected here using JavaScript -->
+                    </div>
+                    
+                    <div class="mt-8 flex justify-between items-center border-t pt-4">
+                        <button id="btnPrev" class="px-4 py-2 bg-slate-200 text-slate-700 hover:bg-slate-300 font-bold rounded-lg transition" disabled>ข้อก่อนหน้า</button>
+                        <span id="quizStatus" class="font-bold text-slate-600">ข้อที่ 1 จาก 4</span>
+                        <button id="btnNext" class="px-4 py-2 bg-blue-600 text-white hover:bg-blue-700 font-bold rounded-lg transition">ข้อถัดไป</button>
+                        <button id="btnSubmit" class="px-6 py-2 bg-green-600 text-white hover:bg-green-700 font-bold rounded-lg transition hidden">ตรวจคะแนน</button>
+                    </div>
+    
+                    <div id="results" class="mt-8 hidden p-6 bg-slate-50 rounded-xl border border-slate-200 text-center">
+                        <div class="text-5xl font-extrabold text-blue-600 mb-2" id="scoreValue">0 / 0</div>
+                        <p class="text-lg font-bold text-slate-800" id="resultMessage">คุณพร้อมที่จะเรียนรู้ต่อแล้ว!</p>
+                        <button onclick="restartQuiz()" class="mt-4 px-4 py-2 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition">ทำแบบฝึกหัดอีกครั้ง</button>
+                    </div>
+                </div>
+            </section>
+    
+        </main>
+    
+        <!-- Footer -->
+        <footer class="bg-slate-950 text-slate-400 py-8 text-center text-sm border-t border-slate-900">
+            <p>© 2026 ระบบการเรียนรู้ออนไลน์ ด้วยระบบจำลองฟังก์ชันพื้นฐานทางไฟฟ้า</p>
+        </footer>
+    
+        <!-- INTERACTIVE JAVASCRIPT LAYER -->
+        <script>
+            // --- 1) WEB SIMULATOR (CHART.JS INTERACTION) ---
+            const ctx = document.getElementById('oscCanvas').getContext('2d');
+            let oscChart;
+    
+            // Configuration / Controls variables
+            const simWaveType = document.getElementById('simWaveType');
+            const sliderAmp = document.getElementById('sliderAmp');
+            const sliderFreq = document.getElementById('sliderFreq');
+            const sliderPhase = document.getElementById('sliderPhase');
+            
+            const ampVal = document.getElementById('ampVal');
+            const freqVal = document.getElementById('freqVal');
+            const phaseVal = document.getElementById('phaseVal');
+            const infoPeriod = document.getElementById('infoPeriod');
+    
+            function generateData() {
+                const amp = parseFloat(sliderAmp.value);
+                const freq = parseFloat(sliderFreq.value);
+                const phaseDeg = parseFloat(sliderPhase.value);
+                const phaseRad = (phaseDeg * Math.PI) / 180;
+                const waveType = simWaveType.value;
+    
+                // Update UI Display Values
+                ampVal.innerText = amp;
+                freqVal.innerText = freq;
+                phaseVal.innerText = phaseDeg;
+                infoPeriod.innerText = (1 / freq).toFixed(2);
+    
+                const labels = [];
+                const data = [];
+    
+                // Plot x axis values from 0s to 1s with high resolution
+                const steps = 150;
+                for(let i = 0; i <= steps; i++) {
+                    let t = i / steps; // 0 to 1 second
+                    let val = 0;
+    
+                    if (waveType === 'sine') {
+                        val = amp * Math.sin(2 * Math.PI * freq * t + phaseRad);
+                    } else if (waveType === 'square') {
+                        let term = Math.sin(2 * Math.PI * freq * t + phaseRad);
+                        val = term >= 0 ? amp : -amp;
+                    } else if (waveType === 'sawtooth') {
+                        // Sawtooth formula with shift and phase
+                        let angle = (2 * Math.PI * freq * t + phaseRad) % (2 * Math.PI);
+                        if (angle < 0) angle += 2 * Math.PI;
+                        val = amp * (1 - (angle / Math.PI));
+                    }
+    
+                    labels.push(t.toFixed(2));
+                    data.push(val);
+                }
+                return { labels, data };
+            }
+    
+            function initChart() {
+                const chartData = generateData();
+                oscChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: chartData.labels,
+                        datasets: [{
+                            label: 'สัญญาณวัดทางไฟฟ้า (V)',
+                            data: chartData.data,
+                            borderColor: '#fbbf24', // Amber border
+                            borderWidth: 3,
+                            pointRadius: 0,
+                            fill: false,
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            x: {
+                                grid: { color: 'rgba(255,255,255,0.05)' },
+                                ticks: { display: false }
+                            },
+                            y: {
+                                min: -11,
+                                max: 11,
+                                grid: { color: 'rgba(255,255,255,0.1)' },
+                                ticks: { color: '#94a3b8' }
+                            }
+                        }
+                    }
+                });
+            }
+    
+            function updateChart() {
+                const chartData = generateData();
+                oscChart.data.labels = chartData.labels;
+                oscChart.data.datasets[0].data = chartData.data;
+                oscChart.update();
+            }
+    
+            // Listener for controls
+            [simWaveType, sliderAmp, sliderFreq, sliderPhase].forEach(elem => {
+                elem.addEventListener('input', updateChart);
+                elem.addEventListener('change', updateChart);
+            });
+    
+            // Initialize Simulator Chart
+            initChart();
+    
+    
+            // --- 2) QUIZ LOGIC (INTERACTIVE SECTION) ---
+            const questions = [
+                {
+                    q: "1. รูปคลื่นไฟฟ้าที่มีลักษณะเรียบสมูทและพบเจอในปลั๊กไฟบ้านทั่วไปคือคลื่นอะไร?",
+                    a: ["รูปคลื่นสีเหลี่ยม", "รูปคลื่นไซน์", "รูปคลื่นฟันเลื่อย", "คลื่นสัญลักษณ์รหัสมอส"],
+                    correct: 1
+                },
+                {
+                    q: "2. คาบเวลา (Period - T) มีหน่วยวัดและความสัมพันธ์ตามข้อใดที่ถูกต้อง?",
+                    a: ["วินาที (Second) มีค่าเท่ากับ f =", "เฮิรตซ์ (Hz) มีค่าแปรตามแอมพลิจูด", "วินาที (s) มีค่าสมการคือ T = 1 / f", "องศา (Degree) มีความสมการคือ Vp = f x T"],
+                    correct: 2
+                },
+                {
+                    q: "3. ระบบนาฬิกาดิจิทัลในคอมพิวเตอร์ ส่วนมากขับเคลื่อนโดยสัญญาณคลื่นแบบใด?",
+                    a: ["คลื่นสี่เหลี่ยม (Square Wave)", "คลื่นไซน์ไร้เสียง", "คลื่นสามเหลี่ยมหน่วงขรุขระ", "รูปคลื่นฟันเลื่อยสลับตาราง"],
+                    correct: 0
+                },
+                {
+                    q: "4. แอมพลิจูด (Amplitude) ของคลื่นเปรียบเสมือนค่าแรงดันสูงสุดวัดจากข้อใด?",
+                    a: ["ยอดสุงสุดลงไปล่างสุด", "จากจุดสูงสุดไปหาคลื่นความถี่ถัดไป", "จากจุดเริ่มต้นศูนย์สู่ออกนอกเรเดียนสูงสุด", "จากจุดอ้างอิงศูนย์ถึงระดับตำแหน่งที่สูงที่สุด"],
+                    correct: 3
+                }
+            ];
+    
+            let currentQuestion = 0;
+            let userAnswers = {};
+    
+            function renderQuestion() {
+                const quizContainer = document.getElementById("quizContainer");
+                const q = questions[currentQuestion];
+                
+                let choicesHtml = "";
+                q.a.forEach((choice, index) => {
+                    const isChecked = userAnswers[currentQuestion] === index ? "checked" : "";
+                    choicesHtml += `
+                        <label class="flex items-center space-x-3 p-4 bg-slate-50 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-100 transition mb-3">
+                            <input type="radio" name="quizChoice" value="${index}" ${isChecked} class="form-radio h-5 w-5 text-blue-600 focus:ring-blue-500">
+                            <span class="text-slate-800 font-medium">${choice}</span>
+                        </label>
+                    `;
+                });
+    
+                quizContainer.innerHTML = `
+                    <div class="mb-4">
+                        <h3 class="text-xl font-bold text-slate-900">${q.q}</h3>
+                    </div>
+                    <div class="mt-4">
+                        ${choicesHtml}
+                    </div>
+                `;
+    
+                // Update UI Navigation Elements
+                document.getElementById("quizStatus").innerText = `ข้อที่ ${currentQuestion + 1} จาก ${questions.length}`;
+                document.getElementById("btnPrev").disabled = currentQuestion === 0;
+    
+                if (currentQuestion === questions.length - 1) {
+                    document.getElementById("btnNext").classList.add("hidden");
+                    document.getElementById("btnSubmit").classList.remove("hidden");
+                } else {
+                    document.getElementById("btnNext").classList.remove("hidden");
+                    document.getElementById("btnSubmit").classList.add("hidden");
+                }
+            }
+    
+            function saveAnswer() {
+                const selected = document.querySelector('input[name="quizChoice"]:checked');
+                if (selected) {
+                    userAnswers[currentQuestion] = parseInt(selected.value);
+                }
+            }
+    
+            document.getElementById("btnNext").onclick = function() {
+                saveAnswer();
+                if(userAnswers[currentQuestion] === undefined) {
+                    alert("กรุณาเลือกคำตอบก่อนไปข้อถัดไป!");
+                    return;
+                }
+                currentQuestion++;
+                renderQuestion();
+            };
+    
+            document.getElementById("btnPrev").onclick = function() {
+                saveAnswer();
+                currentQuestion--;
+                renderQuestion();
+            };
+    
+            document.getElementById("btnSubmit").onclick = function() {
+                saveAnswer();
+                if(userAnswers[currentQuestion] === undefined) {
+                    alert("กรุณาตอบคำถามสุดท้ายก่อนส่งคะแนน!");
+                    return;
+                }
+    
+                let score = 0;
+                questions.forEach((q, index) => {
+                    if (userAnswers[index] === q.correct) {
+                        score++;
+                    }
+                });
+    
+                document.getElementById("quizContainer").classList.add("hidden");
+                document.getElementById("btnPrev").classList.add("hidden");
+                document.getElementById("btnSubmit").classList.add("hidden");
+                document.getElementById("quizStatus").classList.add("hidden");
+    
+                const results = document.getElementById("results");
+                results.classList.remove("hidden");
+                
+                const scoreValue = document.getElementById("scoreValue");
+                scoreValue.innerText = `${score} / ${questions.length}`;
+    
+                const resultMessage = document.getElementById("resultMessage");
+                if(score === questions.length) {
+                    resultMessage.innerText = "ยอดเยี่ยมมาก! คุณเข้าใจเรื่องลักษณะรูปคลื่นไฟฟ้าอย่างถ่องแท้ 🎉";
+                    resultMessage.className = "text-lg font-bold text-green-600";
+                } else if (score >= 2) {
+                    resultMessage.innerText = "ทำได้ดี! ลองศึกษาจุดที่ผิดพลาดหรือไม่พร้อมใหม่อีกสักครั้ง";
+                    resultMessage.className = "text-lg font-bold text-amber-600";
+                } else {
+                    resultMessage.innerText = "สู้ๆ ! แนะนำลองปรับเครื่องจำลองไฟฟ้าและทบทวนใหม่อีกครั้ง";
+                    resultMessage.className = "text-lg font-bold text-red-600";
+                }
+            };
+    
+            function restartQuiz() {
+                currentQuestion = 0;
+                userAnswers = {};
+                document.getElementById("quizContainer").classList.remove("hidden");
+                document.getElementById("results").classList.add("hidden");
+                document.getElementById("quizStatus").classList.remove("hidden");
+                renderQuestion();
+            }
+    
+            // Initialize quiz render on start
+            renderQuestion();
+        </script>
+    </body>
+    </html>

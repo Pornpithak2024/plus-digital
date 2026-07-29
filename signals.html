@@ -1,0 +1,489 @@
+นี่คือโค้ดสำหรับสร้าง **เว็บไซต์การเรียนรู้เรื่อง "ความหมาย ประเภท และลักษณะของรูปสัญญาณทางไฟฟ้า"** ซึ่งถูกปรับปรุงและขยายเนื้อหาให้เน้นเจาะลึกตามหัวข้อที่คุณต้องการ โดยยังคงโครงสร้างที่ครบถ้วน ได้แก่ **เนื้อหาแอนิเมชันเข้าใจง่าย, เครื่องมือจำลองสัญญาณแบบโต้ตอบ (Interactive Simulator) ที่ทรงพลังขึ้น, สรุปเนื้อหา และระบบทำแบบทดสอบ**
+
+คุณสามารถนำโค้ดด้านล่างนี้ไปเซฟเป็นไฟล์ `.html` (เช่น `electrical-signals.html`) แล้วเปิดใช้งานบนเบราว์เซอร์ได้ทันทีครับ
+
+* * *
+
+    <!DOCTYPE html>
+    <html lang="th">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>บทเรียนออนไลน์: ความหมาย ประเภท และลักษณะของรูปสัญญาณทางไฟฟ้า</title>
+        <!-- Tailwind CSS via CDN -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <!-- FontAwesome for Icons -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <!-- Chart.js for Simulator -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+            body {
+                font-family: 'Sarabun', sans-serif;
+                scroll-behavior: smooth;
+            }
+        </style>
+    </head>
+    <body class="bg-slate-50 text-slate-800">
+    
+        <!-- Header Navigation -->
+        <header class="sticky top-0 z-50 bg-indigo-950 text-white shadow-md">
+            <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                    <i class="fa-solid fa-bolt text-3xl text-yellow-400 animate-pulse"></i>
+                    <div class="flex flex-col">
+                        <span class="text-lg font-bold leading-tight">สัญญาณทางไฟฟ้า</span>
+                        <span class="text-xs text-indigo-300">Electrical Signals eLearning</span>
+                    </div>
+                </div>
+                <nav class="flex flex-wrap gap-2 md:space-x-2">
+                    <a href="#definition" class="px-3 py-2 rounded-md hover:bg-indigo-800 text-sm transition"><i class="fa-solid fa-book mr-1"></i> ความหมายและประเภท</a>
+                    <a href="#characteristics" class="px-3 py-2 rounded-md hover:bg-indigo-800 text-sm transition"><i class="fa-solid fa-chart-simple mr-1"></i> ลักษณะคลื่น</a>
+                    <a href="#simulator" class="px-3 py-2 rounded-md hover:bg-indigo-800 text-sm transition text-yellow-300"><i class="fa-solid fa-sliders mr-1"></i> เครื่องมือจำลอง</a>
+                    <a href="#summary" class="px-3 py-2 rounded-md hover:bg-indigo-800 text-sm transition"><i class="fa-solid fa-list-check mr-1"></i> สรุป</a>
+                    <a href="#quiz" class="px-3 py-2 rounded-md hover:bg-indigo-800 text-sm transition bg-indigo-800"><i class="fa-solid fa-pen-to-square mr-1"></i> ทดสอบ</a>
+                </nav>
+            </div>
+        </header>
+    
+        <!-- Hero Banner -->
+        <section class="bg-gradient-to-br from-indigo-900 via-purple-900 to-slate-950 text-white py-20 px-4 text-center">
+            <div class="max-w-4xl mx-auto">
+                <span class="bg-indigo-500/30 text-indigo-300 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">ทฤษฎีวงจรอิเล็กทรอนิกส์และไฟฟ้า</span>
+                <h1 class="text-4xl md:text-6xl font-extrabold my-6">รูปสัญญาณทางไฟฟ้า คืออะไร?</h1>
+                <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+                    ร่วมเจาะลึกความหมายของสัญญาณไฟฟ้า ประเภทแบบอนาล็อกและดิจิทัล พร้อมสังเกตพฤติกรรมผ่าน Interactive Oscilloscope Simulator
+                </p>
+                <div class="flex justify-center gap-4">
+                    <a href="#definition" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-6 py-3 rounded-lg shadow-lg transition transform hover:-translate-y-0.5">เริ่มเรียนรู้บทเรียน</a>
+                    <a href="#simulator" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-6 py-3 rounded-lg shadow-lg transition transform hover:-translate-y-0.5">เครื่องวัดจำลอง</a>
+                </div>
+            </div>
+        </section>
+    
+        <!-- MAIN BODY -->
+        <main class="container mx-auto px-4 py-12 max-w-6xl">
+    
+            <!-- SECTION 1: DEFINITION & TYPES -->
+            <section id="definition" class="mb-16 scroll-mt-24">
+                <h2 class="text-3xl font-bold border-b-4 border-indigo-600 pb-2 mb-8 flex items-center text-indigo-950">
+                    <i class="fa-solid fa-circle-info text-indigo-600 mr-3"></i> 1. ความหมายและประเภทของสัญญาณไฟฟ้า
+                </h2>
+                
+                <!-- Meaning Box -->
+                <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 mb-8">
+                    <div class="flex flex-col md:flex-row gap-6 items-center">
+                        <div class="bg-indigo-100 p-4 rounded-full text-indigo-600 hidden md:block">
+                            <i class="fa-solid fa-circle-nodes text-5xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">สัญญาณทางไฟฟ้า (Electrical Signals) คืออะไร?</h3>
+                            <p class="text-slate-600 leading-relaxed">
+                                คือ <strong>ปริมาณทางไฟฟ้า เช่น แรงดันไฟฟ้า (Voltage) หรือกระแสไฟฟ้า (Current)</strong> ที่มีการเปลี่ยนแปลงค่าตามเวลาเพื่อใช้เป็นตัวแทนส่งผ่านข้อมูลข่าวสาร สัญญาณเสียง ตรวจจับเซนเซอร์ หรือคำสั่งควบคุมรูปแบบต่างๆ ไปในตัวนำไฟฟ้า ตัวอย่างที่เห็นได้ชัดในชีวิตประจำวันคือ สัญญาณเสียงในสายหูฟัง สัญญาณคลื่นวิทยุ หรือตัวเลขแบบฐานสองที่คอมพิวเตอร์ประมวลผล
+                            </p>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Signal Types Tab -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Analog Signal -->
+                    <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-cyan-500">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="bg-cyan-100 text-cyan-800 p-2.5 rounded-lg"><i class="fa-solid fa-wave-square text-xl"></i></span>
+                            <h3 class="text-xl font-bold text-slate-900">1. สัญญาณอนาล็อก (Analog Signal)</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            เป็นสัญญาณที่มีรูปแบบ <strong>ต่อเนื่องตามเวลา (Continuous-time Signal)</strong> ค่าของแรงดันหรือกรแสสามารถมีได้ทุกๆ ค่าในย่านการวัด ค่าสัญญาณมีการเปลี่ยนแปลงไปแบบค่อยเป็นค่อยไป ไม่มีการกระโดดตัดข้ามค่าในลักษณะทันทีทันใด
+                        </p>
+                        <div class="bg-slate-50 p-4 rounded-lg text-xs leading-relaxed text-slate-600">
+                            <span class="font-bold text-cyan-700 block mb-1">ตัวอย่างการใช้งานจริง:</span>
+                            เสียงพูดของมนุษย์, อุณหภูมิแวดล้อมที่วัดได้จากเทอร์โมมิเตอร์, สัญญาณที่ออกจากตลับเทปเพลง
+                        </div>
+                    </div>
+    
+                    <!-- Digital Signal -->
+                    <div class="bg-white rounded-2xl p-6 shadow-md border-t-4 border-emerald-500">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="bg-emerald-100 text-emerald-800 p-2.5 rounded-lg"><i class="fa-solid fa-toggle-on text-xl"></i></span>
+                            <h3 class="text-xl font-bold text-slate-900 font-sans">2. สัญญาณดิจิทัล (Digital Signal)</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            เป็นสัญญาณที่มีรูปแบบ <strong>ไม่ต่อเนื่องตามเวลา (Discrete/Digital Signal)</strong> มีค่าระดับแรงดันที่แน่นอนชัดเจนเพียงไม่กี่ค่า เช่น 2 ระดับ คือ สถานะลอจิกเป็น "0" (Low/มักเป็น 0V) และสถานะลอจิกเป็น "1" (High/มักเป็น 5V หรือ 3.3V)
+                        </p>
+                        <div class="bg-slate-50 p-4 rounded-lg text-xs leading-relaxed text-slate-600">
+                            <span class="font-bold text-emerald-700 block mb-1">ตัวอย่างการใช้งานจริง:</span>
+                            ข้อมูลประมวลผลบนการ์ดจอ, รูปภาพ JPEG ในเครื่องคอมพิวเตอร์, ข้อมูลดิบในพอร์ต USB หรือสาย HDMI
+                        </div>
+                    </div>
+                </div>
+            </section>
+    
+            <!-- SECTION 2: CHARACTERISTICS -->
+            <section id="characteristics" class="mb-16 scroll-mt-24">
+                <h2 class="text-3xl font-bold border-b-4 border-indigo-600 pb-2 mb-8 flex items-center text-indigo-950">
+                    <i class="fa-solid fa-chart-line text-indigo-600 mr-3"></i> 2. ลักษณะทางกายภาพของรูปสัญญาณ
+                </h2>
+                <p class="text-slate-600 mb-6 leading-relaxed">
+                    สัญญาณทุกรูปแบบที่เราสังเกตเห็นผ่านเครื่องมือวัด "ออสซิลโลสโคป" (Oscilloscope) มักจะมีลักษณะและค่าตัวแปรสำคัญทางคณิตศาสตร์ 4 ด้านที่คอยกำหนดพฤติกรรมของไฟฟ้าอยู่เสมอ ดังนี้:
+                </p>
+    
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                    <!-- Peak -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm hover:translate-y-1 transition text-center">
+                        <div class="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto mb-3 text-lg font-bold">Vp</div>
+                        <h4 class="font-bold text-slate-900 mb-1">ค่าแรงดันสูงสุด (Peak: Vp)</h4>
+                        <p class="text-xs text-slate-500">ระดับความสูงจากแนวกึ่งกลาง (GND) ไปยังยอดปลายสูงสุดของสัญญาณ</p>
+                    </div>
+    
+                    <!-- Peak to Peak -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm hover:translate-y-1 transition text-center">
+                        <div class="w-12 h-12 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mx-auto mb-3 text-lg font-bold">Vpp</div>
+                        <h4 class="font-bold text-slate-900 mb-1">ยอดถึงยอด (Peak-to-Peak: Vpp)</h4>
+                        <p class="text-xs text-slate-500">ความสูงคลื่นนับตั้งแต่ยอดคลื่นทางบวกเหนือศูนย์ ลงไปหาจุดทางลบต่ำสุด (Vpp = 2 x Vp)</p>
+                    </div>
+    
+                    <!-- Period -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm hover:translate-y-1 transition text-center">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-3 text-lg font-bold">T</div>
+                        <h4 class="font-bold text-slate-900 mb-1">คาบเวลา (Period)</h4>
+                        <p class="text-xs text-slate-500">ช่วงเวลาทั้งหมด (หน่วยเป็นวินาที) ที่คลื่นวิ่งครบรอบหนึ่งลูกวงจรสมบูรณ์พอดี</p>
+                    </div>
+    
+                    <!-- Frequency -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm hover:translate-y-1 transition text-center">
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3 text-lg font-bold">Hz</div>
+                        <h4 class="font-bold text-slate-900 mb-1">ความถี่ (Frequency)</h4>
+                        <p class="text-xs text-slate-500">จำนวนรอบคลื่นที่ผลิตซ้ำได้หมุนรอบเสร็จสิ้นภายใน 1 วินาที (สูตรดั้งเดิมคือ f = 1/T)</p>
+                    </div>
+                </div>
+            </section>
+    
+            <!-- SECTION 3: INTERACTIVE SIMULATOR -->
+            <section id="simulator" class="mb-16 scroll-mt-24">
+                <h2 class="text-3xl font-bold border-b-4 border-indigo-600 pb-2 mb-8 flex items-center text-indigo-950">
+                    <i class="fa-solid fa-calculator text-indigo-600 mr-3"></i> 3. เครื่องจำลองวิเคราะห์รูปสัญญาณไฟฟ้า (Active Scope)
+                </h2>
+                <div class="bg-slate-900 text-white rounded-3xl p-6 shadow-xl border-4 border-slate-800">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Configurator Panel -->
+                        <div class="bg-slate-800/60 p-5 rounded-2xl border border-slate-700/50 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-bold text-indigo-400 tracking-wider">แผงควบคุมอินพุตสัญญาณ</span>
+                                
+                                <!-- Input selection -->
+                                <div class="mt-4">
+                                    <label class="block text-xs font-medium text-slate-300 mb-1.5 uppercase">การเลือกแหล่งสัญญาณคลื่น:</label>
+                                    <select id="waveType" class="w-full bg-slate-950 border border-slate-700 text-white px-3 py-2.5 rounded-lg text-sm focus:ring-2 focus:ring-cyan-500 focus:outline-none">
+                                        <option value="analog-sine">สัญญาณอนาล็อก (Sine Wave)</option>
+                                        <option value="digital-square">สัญญาณดิจิทัล (Square Wave)</option>
+                                        <option value="noise">สัญญาณที่มี Noise รบกวน (Distorted Signal)</option>
+                                    </select>
+                                </div>
+    
+                                <!-- Amplitude control -->
+                                <div class="mt-5">
+                                    <div class="flex justify-between items-center text-xs mb-1.5">
+                                        <span class="text-slate-300">แรงดัน / แอมพลิจูด (Vp):</span>
+                                        <span id="labelAmp" class="font-mono text-cyan-400 font-bold">5.0V</span>
+                                    </div>
+                                    <input id="controlAmp" type="range" min="1" max="10" value="5" step="0.5" class="w-full h-1.5 bg-slate-950 rounded-lg appearance-none cursor-pointer accent-cyan-400">
+                                </div>
+    
+                                <!-- Frequency control -->
+                                <div class="mt-5">
+                                    <div class="flex justify-between items-center text-xs mb-1.5">
+                                        <span class="text-slate-300">ความถี่สัญญาณ (F):</span>
+                                        <span id="labelFreq" class="font-mono text-cyan-400 font-bold">1 Hz</span>
+                                    </div>
+                                    <input id="controlFreq" type="range" min="1" max="5" value="1" step="0.5" class="w-full h-1.5 bg-slate-950 rounded-lg appearance-none cursor-pointer accent-cyan-400">
+                                </div>
+    
+                                <!-- Phase/Duty control -->
+                                <div class="mt-5">
+                                    <div class="flex justify-between items-center text-xs mb-1.5">
+                                        <span class="text-slate-300">เฟสของสัญญาณ (Phase):</span>
+                                        <span id="labelPhase" class="font-mono text-cyan-400 font-bold">0°</span>
+                                    </div>
+                                    <input id="controlPhase" type="range" min="0" max="360" value="0" step="30" class="w-full h-1.5 bg-slate-950 rounded-lg appearance-none cursor-pointer accent-cyan-400">
+                                </div>
+                            </div>
+    
+                            <!-- Measured parameters readouts -->
+                            <div class="mt-6 border-t border-slate-700/50 pt-4 text-xs space-y-2">
+                                <span class="text-indigo-400 font-bold block">เครื่องคำนวณและประเมินค่าเรียลไทม์:</span>
+                                <div class="flex justify-between font-mono text-slate-300">
+                                    <span>Peak-to-Peak (Vpp):</span>
+                                    <span id="vppVal" class="text-yellow-400 font-bold">10.0 V</span>
+                                </div>
+                                <div class="flex justify-between font-mono text-slate-300">
+                                    <span>คาบเวลา (Period T):</span>
+                                    <span id="periodVal" class="text-yellow-400 font-bold">1.00 s</span>
+                                </div>
+                            </div>
+                        </div>
+    
+                        <!-- Scope Display Panel -->
+                        <div class="lg:col-span-2 flex flex-col justify-between">
+                            <div class="bg-black border-4 border-slate-950 rounded-xl p-3 relative flex-grow min-h-[320px]">
+                                <!-- Realtime Plot Canvas -->
+                                <canvas id="scopeCanvas"></canvas>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-2 text-center">
+                                * กราฟแสดงรูปแบบลักษณะการเปลี่ยนแปรแรงดันไฟฟ้าสั่นไหวของตัวคลื่นกระดิกแกนเวลา x แกนไฟฟ้า y
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+    
+            <!-- SECTION 4: SUMMARY -->
+            <section id="summary" class="mb-16 scroll-mt-24">
+                <h2 class="text-3xl font-bold border-b-4 border-indigo-600 pb-2 mb-8 flex items-center text-indigo-950">
+                    <i class="fa-solid fa-note-sticky text-indigo-600 mr-3"></i> 4. สรุปเนื้อหาสำคัญ
+                </h2>
+                <div class="bg-indigo-50 border border-indigo-200 rounded-3xl p-6 md:p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-xl font-bold text-indigo-900 mb-4"><i class="fa-regular fa-lightbulb text-yellow-500 mr-2"></i> สรุปแก่นวิชา</h4>
+                            <ul class="space-y-3 text-slate-700 text-sm leading-relaxed">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-star text-indigo-600 mr-2.5 mt-1"></i>
+                                    <strong>สัญญาณไฟฟ้า:</strong> เป็นสิ่งสมมติที่วัดการเปลี่ยนแปลงของแรงดันไฟฟ้าและเวลารวบรวมข่าวสาร
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-star text-indigo-600 mr-2.5 mt-1"></i>
+                                    <strong>สัญญาณอนาล็อก:</strong> ต่อเนื่องอย่างเสรี มีความไวต่อความผิดเพี้ยนมากกว่า เช่น สัญญาณวิทยุดั้งเดิม
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-star text-indigo-600 mr-2.5 mt-1"></i>
+                                    <strong>สัญญาณดิจิทัล:</strong> ไม่ต่อเนื่อง มีค่ายอดลวดลายที่จำกัดจำพวก 0 และ 1 ทนแรงดันรบกวนภายนอกได้สูง
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-indigo-900 mb-4"><i class="fa-solid fa-scale-balanced mr-2"></i> ความแตกต่างหลัก</h4>
+                            <div class="overflow-x-auto text-xs">
+                                <table class="w-full text-left bg-white rounded-xl shadow-inner divide-y">
+                                    <thead class="bg-indigo-900 text-white">
+                                        <tr>
+                                            <th class="p-3">เกณฑ์เปรียบเทียบ</th>
+                                            <th class="p-3">สัญญาณอนาล็อก</th>
+                                            <th class="p-3">สัญญาณดิจิทัล</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-slate-600">
+                                        <tr>
+                                            <td class="p-3 font-semibold bg-slate-50">รูปแบบแกนเด่น</td>
+                                            <td class="p-3">ราบรื่น ต่อเนื่องตลอดเวลา</td>
+                                            <td class="p-3">ขึ้นลงขั้นบันได (สี่เหลี่ยม) </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-semibold bg-slate-50">การรบกวน (Noise)</td>
+                                            <td class="p-3 text-red-600">ง่ายที่จะเพี้ยนและเสียหาย</td>
+                                            <td class="p-3 text-green-600 font-bold">ต้านทานการรบกวนได้สูง</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-semibold bg-slate-50">อุปกรณ์รองรับ</td>
+                                            <td class="p-3">วิทยุธรรมดา, เซนเซอร์เกลียว</td>
+                                            <td class="p-3">ไมโครโปรเซสเซอร์, มือถือ</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+    
+            <!-- SECTION 5: QUIZ -->
+            <section id="quiz" class="mb-16 scroll-mt-24">
+                <h2 class="text-3xl font-bold border-b-4 border-indigo-600 pb-2 mb-8 flex items-center text-indigo-950">
+                    <i class="fa-solid fa-square-poll-vertical text-indigo-600 mr-3"></i> 5. แบบฝึกหัดทบทวนความรู้
+                </h2>
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-md max-w-3xl mx-auto">
+                    <div id="quizLoader">
+                        <!-- JS Code dynamic rendering inject here -->
+                    </div>
+    
+                    <div class="mt-8 flex justify-between items-center border-t border-slate-100 pt-6">
+                        <button id="btnQuizPrev" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg text-sm transition" disabled>ก่อนหน้า</button>
+                        <span id="statusIndicator" class="font-bold text-sm text-slate-500">ข้อที่ 1 / 4</span>
+                        <button id="btnQuizNext" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg text-sm transition">ถัดไป</button>
+                        <button id="btnQuizSubmit" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-sm transition hidden">ประเมินผล</button>
+                    </div>
+    
+                    <!-- Final result panel -->
+                    <div id="quizResultPanel" class="mt-8 hidden p-6 bg-slate-50 rounded-2xl border border-dashed border-slate-300 text-center">
+                        <div class="text-5xl font-extrabold text-indigo-600 mb-2" id="scoreValue">0 / 0</div>
+                        <p class="text-lg font-bold text-slate-800" id="scoreResponse">เกณฑ์ยอดเยี่ยมมาก!</p>
+                        <button onclick="restoreQuiz()" class="mt-4 px-5 py-2 bg-indigo-950 text-white font-bold rounded-lg text-sm hover:bg-indigo-900 transition">เริ่มทำใหม่อีกครั้ง</button>
+                    </div>
+                </div>
+            </section>
+    
+        </main>
+    
+        <!-- Footer of the page -->
+        <footer class="bg-slate-950 text-slate-400 py-12 text-center text-sm border-t border-slate-900">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <div class="flex justify-center space-x-6 mb-6 text-xl">
+                    <a href="#definition" class="hover:text-white"><i class="fa-solid fa-book"></i></a>
+                    <a href="#simulator" class="hover:text-white"><i class="fa-solid fa-calculator"></i></a>
+                    <a href="#quiz" class="hover:text-white"><i class="fa-solid fa-edit"></i></a>
+                </div>
+                <p>© 2026 ระบบการทดสอบจำลองไฟฟ้าศึกษาออนไลน์. สงวนลิขสิทธิ์ความรู้วิชาการเพื่อการพัฒนาทัศนาธิปไตยศึกษา</p>
+            </div>
+        </footer>
+    
+        <!-- INTERACTIVE SCRIPT LAYER -->
+        <script>
+            // --- SECTION A: SIMULATOR PLOTS (SCOPE CONTROLS) ---
+            const scopeCtx = document.getElementById('scopeCanvas').getContext('2d');
+            let scopeChart;
+    
+            // Collect elements
+            const waveTypeSel = document.getElementById('waveType');
+            const controlAmp = document.getElementById('controlAmp');
+            const controlFreq = document.getElementById('controlFreq');
+            const controlPhase = document.getElementById('controlPhase');
+    
+            const labelAmp = document.getElementById('labelAmp');
+            const labelFreq = document.getElementById('labelFreq');
+            const labelPhase = document.getElementById('labelPhase');
+            
+            const vppVal = document.getElementById('vppVal');
+            const periodVal = document.getElementById('periodVal');
+    
+            function generatePoints() {
+                const amp = parseFloat(controlAmp.value);
+                const freq = parseFloat(controlFreq.value);
+                const phaseDeg = parseFloat(controlPhase.value);
+                const phaseRad = (phaseDeg * Math.PI) / 180;
+                const style = waveTypeSel.value;
+    
+                // Display info values
+                labelAmp.innerText = amp.toFixed(1) + ' V';
+                labelFreq.innerText = freq.toFixed(1) + ' Hz';
+                labelPhase.innerText = phaseDeg + '°';
+                
+                vppVal.innerText = (amp * 2).toFixed(1) + ' V';
+                periodVal.innerText = (1 / freq).toFixed(2) + ' s';
+    
+                const labels = [];
+                const values = [];
+    
+                const samples = 180;
+                for (let i = 0; i <= samples; i++) {
+                    let t = i / samples; // time value from 0 to 1 second
+                    let y = 0;
+    
+                    if (style === 'analog-sine') {
+                        y = amp * Math.sin(2 * Math.PI * freq * t + phaseRad);
+                    } else if (style === 'digital-square') {
+                        let expression = Math.sin(2 * Math.PI * freq * t + phaseRad);
+                        y = expression >= 0 ? amp : -amp;
+                    } else if (style === 'noise') {
+                        // Generate primary sine and inject small mathematical high freq signal to show noise
+                        let primarySine = amp * Math.sin(2 * Math.PI * freq * t + phaseRad);
+                        let whiteNoise = 0.8 * Math.sin(2 * Math.PI * (freq * 12) * t);
+                        y = primarySine + whiteNoise;
+                    }
+    
+                    labels.push(t.toFixed(3));
+                    values.push(y);
+                }
+                return { labels, values };
+            }
+    
+            function renderScope() {
+                const dataResult = generatePoints();
+                scopeChart = new Chart(scopeCtx, {
+                    type: 'line',
+                    data: {
+                        labels: dataResult.labels,
+                        datasets: [{
+                            label: 'ขนาดแรงดันไฟฟ้าที่จับสแกน (V)',
+                            data: dataResult.values,
+                            borderColor: '#22d3ee', // Cyan neon lines
+                            borderWidth: 3,
+                            pointRadius: 0,
+                            backgroundColor: 'rgba(34, 211, 238, 0.05)',
+                            fill: true,
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            x: {
+                                grid: { color: '#1e293b' },
+                                ticks: { display: false }
+                            },
+                            y: {
+                                min: -12,
+                                max: 12,
+                                grid: { color: '#1e293b' },
+                                ticks: { color: '#64748b' }
+                            }
+                        }
+                    }
+                });
+            }
+    
+            function refreshScope() {
+                const dataResult = generatePoints();
+                scopeChart.data.labels = dataResult.labels;
+                scopeChart.data.datasets[0].data = dataResult.values;
+                scopeChart.update();
+            }
+    
+            [waveTypeSel, controlAmp, controlFreq, controlPhase].forEach(widget => {
+                widget.addEventListener('input', refreshScope);
+                widget.addEventListener('change', refreshScope);
+            });
+    
+            // Initialize Simulator Chart
+            renderScope();
+    
+    
+            // --- SECTION B: QUIZ LOGIC INTERACTIVE ---
+            const testSets = [
+                {
+                    q: "1. 'ปริมาณความต่างศักย์หรือปริมาณไฟฟ้าที่แปรผันตามช่วงเวลา เพื่อนำมารวมส่งต่อข้อมูลข่าวสาร' คือความหมายตามข้อใด?",
+                    a: ["แอมป์ตรายวงจรชาร์จ", "รูปสัญญาณทางไฟฟ้า", "หม้อแปลงระดับส่งสัญญาณ", "ตัวต้านทานปรับค่าความจุ"],
+                    correct: 1
+                },
+                {
+                    q: "2. ข้อบ่งชี้หลักและคุณลักษณะสำคัญของสัญญาณแบบอนาล็อก (Analog Signal) คือข้อใด?",
+                    a: ["มีการเปลี่ยนแปลงรูปแบบค่อยเป็นค่อยไปและมีความต่อเนื่องตามเวลา", "มีคุณสมบัติในการป้องกันสัญญาณรบกวนได้สมบูรณ์แบบ", "มีค่าเฉพาะแค่ศูนย์และหนึ่งเท่านั้นไม่มีค่าอื่น", "นิยมประยุกต์ใช้เฉพาะในโปรเซสเซอร์เท่านั้น"],
+                    correct: 0
+                },
+                {
+                    q: "3. 'คาบเวลา (Period)' มีนิยามอธิบายเชิงธรรมชาติอย่างไร?",
+                    a: ["ความกว้างและสูงที่สุดของยอดคลื่นประชิดกัน", "ปริมาณรอบที่วิ่งเสร็จสิ้นทั้งหมดจำนวน 1 วินาที", "ช่วงเวลาทั้งหมดที่ตัวคลื่นไฟฟ้าใช้เคลื่อนครบ 1 รอบปกติ", "ระดับความแรงที่เฟสร่นถอยหลัง"],
+                    correct: 2
+                },
+                {
+                    q: "4. ในสัญญาณดิจิทัล ย่านแรงดันไฟระดับ 0V ในตรรกะระบบไอซีคอมพิวเตอร์มักจะมีความหมายสอดคล้องกับลอจิกระดับใด?",
+                    a: ["สถานะสลีปกึ่งกลาง (Mid)", "ลอจิกเป็นศูนย์ระดับต่ำ (Low หรือ '0')", "ลอจิกเป็นหนึ่งระดับสูง (High หรือ '1')", "ค่าปรับแต่งระดับความถี่"],
+                    correct: 1
+                }
+            ];
+    
+            let indexQuiz = 0;
+            let selections = {};
+    
+            function renderQuizQuestion() {
+                const quizLoader = document.getElementById("quizLoader");
+                const activeSet = testSets[indexQuiz];
+    
+                let contentStr = "";
+                activeSet.a.forEach((item, pos) => {
+                    const checkedStr = selections[indexQuiz] === pos ? "checked" : "";
+                    contentStr += `
+                        <label class="flex items-center space-x-3 p-4 bg-slate-50 border border-slate-200 rounded-xl cursor
