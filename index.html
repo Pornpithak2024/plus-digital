@@ -1,0 +1,147 @@
+นี่คือโครงสร้างและซอร์สโค้ดสำหรับสร้าง **"เว็บพอร์ทัลหน้าหลัก (e-Learning Hub)"** ที่ถูกออกแบบมาอย่างสวยงาม ทันสมัย รองรับมือถือ เพื่อใช้เป็นจุดเริ่มต้น (Gateway) และเชื่อมโยงไปยังเว็บเรียนรู้อีก 2 เว็บที่คุณได้สร้างไว้ก่อนหน้านี้
+
+* * *
+
+### โครงสร้างไฟล์แนะนำสำหรับการเชื่อมโยง:
+
+เพื่อให้ลิงก์ทำงานร่วมกันได้สมบูรณ์แบบ ให้เซฟทั้ง 3 ไฟล์ไว้ใน **โฟลเดอร์เดียวกัน** ดังนี้:
+
+1.  `index.html` (โค้ดเว็บหน้าหลักด้านล่างนี้)
+2.  `signals-info.html` (โค้ดเว็บ "ความหมาย ประเภท และลักษณะของรูปสัญญาณทางไฟฟ้า")
+3.  `waveforms.html` (โค้ดเว็บ "รูปคลื่นพื้นฐานทางไฟฟ้า")
+
+* * *
+
+### คัดลอกโค้ดด้านล่างนี้เพื่อสร้างไฟล์ `index.html` (เว็บหน้าหลัก):
+
+    <!DOCTYPE html>
+    <html lang="th">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>คอร์สเรียนออนไลน์: ระบบสัญญาณและรูปคลื่นไฟฟ้า</title>
+        <!-- Tailwind CSS via CDN -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <!-- FontAwesome for Icons -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+            body {
+                font-family: 'Sarabun', sans-serif;
+            }
+        </style>
+    </head>
+    <body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between">
+    
+        <!-- Decorative Top Bar -->
+        <div class="h-2 bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-500"></div>
+    
+        <!-- Navigation -->
+        <header class="container mx-auto px-6 py-6 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-blue-600 p-2 rounded-lg text-white">
+                    <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-bold tracking-wide block text-white">EE-eLearning</span>
+                    <span class="text-xs text-slate-400">บทเรียนไฟฟ้าและอิเล็กทรอนิกส์</span>
+                </div>
+            </div>
+            <div class="text-xs md:text-sm text-slate-400 bg-slate-800 px-4 py-2 rounded-full border border-slate-700">
+                <i class="fa-solid fa-calendar-days text-blue-400 mr-2"></i>อัปเดตล่าสุด: ปี 2026
+            </div>
+        </header>
+    
+        <!-- Hero Showcase -->
+        <main class="container mx-auto px-6 py-12 flex-grow flex flex-col justify-center">
+            <div class="max-w-4xl mx-auto text-center mb-16">
+                <span class="bg-blue-500/10 text-blue-400 text-xs font-semibold px-4 py-1.5 rounded-full border border-blue-500/20 uppercase tracking-widest">
+                    หลักสูตรพื้นฐานวิศวกรรมไฟฟ้า
+                </span>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white mt-6 mb-6 tracking-tight leading-tight">
+                    ยินดีต้อนรับสู่ <span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-emerald-400 bg-clip-text text-transparent">คอร์สเรียนรูปสัญญาณไฟฟ้า</span>
+                </h1>
+                <p class="text-base md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                    เลือกศึกษาบทเรียนโมดูลบทเรียนดั้งเดิมและตัวจำลองคลื่นไฟฟ้าโต้ตอบแบบอินเตอร์แอคทีฟ (Interactive Simulation) ตามหัวข้อที่ต้องการเรียนรู้ด้านล่าง
+                </p>
+            </div>
+    
+            <!-- Course Grid Links -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto w-full mb-16">
+                
+                <!-- Link to Course 1 -->
+                <a href="signals-info.html" class="group bg-slate-800/50 hover:bg-slate-800 border border-slate-705/30 hover:border-indigo-500/50 rounded-3xl p-8 transition duration-300 shadow-lg transform hover:-translate-y-2 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-16 -top-16 w-32 h-32 bg-indigo-600/10 rounded-full blur-3xl group-hover:bg-indigo-600/20 transition-all"></div>
+                    <div>
+                        <div class="w-14 h-14 bg-indigo-500/10 text-indigo-400 rounded-2xl flex items-center justify-center mb-6 border border-indigo-500/20 group-hover:bg-indigo-600 group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-chart-line text-2xl"></i>
+                        </div>
+                        <span class="text-indigo-400 text-xs font-bold tracking-wider uppercase">โมดูลการเรียนรู้ที่ 1</span>
+                        <h2 class="text-2xl font-bold text-white mt-2 mb-4 group-hover:text-indigo-300 transition">
+                            ความหมาย ประเภท และลักษณะของสัญญาณไฟฟ้า <i class="fa-solid fa-arrow-right text-sm ml-1 opacity-0 group-hover:opacity-100 transition-all"></i>
+                        </h2>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            ทำความเข้าใจพื้นฐานความแตกต่างระหว่างสัญญาณแบบอนาล็อกและดิจิทัล และค่าตัวแปรทางฟิสิกส์ เช่น แอมพลิจูด ค่าสูงสุด และความเร็วคาบเคลื่อนรอบวงจร
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4 border-t border-slate-700/50 pt-4 text-xs text-slate-500">
+                        <span><i class="fa-regular fa-clock mr-1"></i> ใช้เวลาเรียน 15 นาที</span>
+                        <span>•</span>
+                        <span><i class="fa-solid fa-sliders text-emerald-400 mr-1"></i> มีระบบจำลอง</span>
+                        <span>•</span>
+                        <span><i class="fa-solid fa-spell-check text-blue-400 mr-1"></i> มีแบบทดสอบ</span>
+                    </div>
+                </a>
+    
+                <!-- Link to Course 2 -->
+                <a href="waveforms.html" class="group bg-slate-800/50 hover:bg-slate-800 border border-slate-705/30 hover:border-blue-500/50 rounded-3xl p-8 transition duration-300 shadow-lg transform hover:-translate-y-2 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-16 -top-16 w-32 h-32 bg-blue-600/10 rounded-full blur-3xl group-hover:bg-blue-600/20 transition-all"></div>
+                    <div>
+                        <div class="w-14 h-14 bg-blue-500/10 text-blue-400 rounded-2xl flex items-center justify-center mb-6 border border-blue-500/20 group-hover:bg-blue-600 group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-wave-square text-2xl"></i>
+                        </div>
+                        <span class="text-blue-400 text-xs font-bold tracking-wider uppercase">โมดูลการเรียนรู้ที่ 2</span>
+                        <h2 class="text-2xl font-bold text-white mt-2 mb-4 group-hover:text-blue-300 transition">
+                            รูปคลื่นพื้นฐานทางไฟฟ้าที่สำคัญ <i class="fa-solid fa-arrow-right text-sm ml-1 opacity-0 group-hover:opacity-100 transition-all"></i>
+                        </h2>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            ศึกษาลักษณะธรรมชาติของคลื่นที่ใช้งานจริงในระบบกำลังไฟฟ้าและอุปกรณ์อิเล็กทรอนิกส์ ได้แก่ รูปคลื่นไซน์ (Sine), รูปคลื่นสี่เหลี่ยม (Square) และรูปคลื่นฟันเลื่อย (Sawtooth)
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4 border-t border-slate-700/50 pt-4 text-xs text-slate-500">
+                        <span><i class="fa-regular fa-clock mr-1"></i> ใช้เวลาเรียน 20 นาที</span>
+                        <span>•</span>
+                        <span><i class="fa-solid fa-sliders text-emerald-400 mr-1"></i> มีระบบจำลอง</span>
+                        <span>•</span>
+                        <span><i class="fa-solid fa-spell-check text-blue-400 mr-1"></i> มีแบบทดสอบ</span>
+                    </div>
+                </a>
+    
+            </div>
+    
+            <!-- Course Highlights Infographic -->
+            <div class="max-w-4xl mx-auto w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-500 flex flex-wrap justify-around gap-4">
+                <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> ปรับหน้าจอ Responsive เรียนผ่านสมาร์ทโฟนได้</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> ระบบจำลองเขียนโดย JavaScript ไม่ต้องต่ออินเทอร์เน็ตในการประมวลผล</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> ทำคลื่นแปรผันเสร็จ ตรวจสอบตนเองผ่านแบบประเมิน</span>
+            </div>
+        </main>
+    
+        <!-- Footer -->
+        <footer class="bg-slate-950 text-slate-600 py-8 text-center text-sm border-t border-slate-900/40">
+            <p>© 2026 แหล่งการเรียนรู้คอร์สวิศวกรรมไฟฟ้าและอิเล็กทรอนิกส์พื้นฐาน. All rights reserved.</p>
+        </footer>
+    
+    </body>
+    </html>
+    
+
+* * *
+
+### คำแนะนำการตั้งชื่อไฟล์สำหรับลิงก์ที่ใช้ในชุดนี้:
+
+เมื่อท่านบันทึกไฟล์ต่างๆ ลงในระบบคอมพิวเตอร์ โปรดตรวจสอบว่าชื่อไฟล์ตรงกับลิงก์ที่กำหนดไว้ในโค้ด `index.html` ดังนี้:
+
+*   **เว็บหน้าหลัก:** เซฟเป็นไฟล์ชื่อ `index.html`
+*   **เว็บหัวข้อที่ 1 (ความหมาย/ประเภท):** เซฟเป็นไฟล์ชื่อ `signals-info.html`
+*   **เว็บหัวข้อที่ 2 (รูปคลื่นพื้นฐาน):** เซฟเป็นไฟล์ชื่อ `waveforms.html`
